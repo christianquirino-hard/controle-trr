@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import { auditar, tempoResposta } from "@/lib/trr";
+
+describe("tempo de resposta TRR", () => {
+  it("calcula minutos entre chamado e chegada", () => {
+    expect(tempoResposta("18:05", "18:08")).toBe(3);
+  });
+  it("atravessa a meia-noite", () => {
+    expect(tempoResposta("23:55", "00:03")).toBe(8);
+  });
+});
+
+describe("auditoria", () => {
+  const base = { chegada_tipo: "PRESENCIAL", hora_chamado: "06:35" };
+  it("7 minutos é adequado", () => expect(auditar({ ...base, hora_chegada: "06:42" })).toBe("ADEQUADO"));
+  it("8 minutos é fora da meta", () =>
+    expect(auditar({ ...base, hora_chamado: "00:20", hora_chegada: "00:28" })).toBe("FORA_DA_META"));
+  it("sem hora de chegada é inválido", () => expect(auditar({ ...base, hora_chegada: null })).toBe("INVALIDO"));
+  it("médico não veio", () =>
+    expect(auditar({ ...base, chegada_tipo: "NAO_VEIO", hora_chegada: null })).toBe("NAO_VEIO"));
+  it("telefone/rádio", () =>
+    expect(auditar({ ...base, chegada_tipo: "TELEFONE_RADIO", hora_chegada: null })).toBe("TELEFONE_RADIO"));
+});

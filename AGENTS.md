@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## TRR app
+- Domain rules (codes, clinics, outcomes, response-time goal, audit) live in src/lib/trr.ts with tests in src/test/trr.test.ts — one source of truth for form, table and dashboard.
+- Audit status is computed from stored times, never stored — so changing the goal re-audits history.
+- Table `acionamentos` is open to anon read/insert/delete (no sign-in yet, by user choice pending); tighten policies if login is added.
