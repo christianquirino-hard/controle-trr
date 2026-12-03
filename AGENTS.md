@@ -33,3 +33,4 @@ use the editor.
 - Domain rules (codes, clinics, outcomes, response-time goal, audit) live in src/lib/trr.ts with tests in src/test/trr.test.ts — one source of truth for form, table and dashboard.
 - Audit status is computed from stored times, never stored — so changing the goal re-audits history.
 - Table `acionamentos` is open to anyone (no login) by explicit user choice; home page is src/routes/index.tsx.
+- Painel tab is behind a shared password (secret PAINEL_SENHA) checked server-side in src/lib/painel.functions.ts; unlock kept in sessionStorage — cosmetic gate, data itself is public.
