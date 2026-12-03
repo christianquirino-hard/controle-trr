@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Activity } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -126,6 +127,43 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const NAV_BASE = "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-accent";
+
+function AppHeader() {
+  return (
+    <header className="border-b bg-card">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 py-4">
+        <div className="grid size-10 place-items-center rounded-md bg-primary text-primary-foreground">
+          <Activity className="size-5" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-lg font-semibold leading-tight">Acionamento TRR</h1>
+          <p className="text-xs text-muted-foreground">
+            Códigos Amarelo · Laranja · Lilás · Vermelho — CM1, CM2, CM3, UCE e AVC
+          </p>
+        </div>
+        <nav className="flex items-center gap-1">
+          <Link
+            to="/"
+            activeOptions={{ exact: true }}
+            activeProps={{ className: `${NAV_BASE} bg-muted text-foreground` }}
+            inactiveProps={{ className: `${NAV_BASE} text-muted-foreground` }}
+          >
+            Acionamentos
+          </Link>
+          <Link
+            to="/painel"
+            activeProps={{ className: `${NAV_BASE} bg-muted text-foreground` }}
+            inactiveProps={{ className: `${NAV_BASE} text-muted-foreground` }}
+          >
+            Painel
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
@@ -140,6 +178,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AppHeader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster richColors position="top-center" />
