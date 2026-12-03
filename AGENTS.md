@@ -32,4 +32,4 @@ use the editor.
 ## TRR app
 - Domain rules (codes, clinics, outcomes, response-time goal, audit) live in src/lib/trr.ts with tests in src/test/trr.test.ts — one source of truth for form, table and dashboard.
 - Audit status is computed from stored times, never stored — so changing the goal re-audits history.
-- Table `acionamentos` requires sign-in (any authenticated user can read/insert/delete); app pages live under src/routes/_authenticated, login at /auth — patient data must not be public.
+- Table `acionamentos` is open to anyone (no login) by explicit user choice; home page is src/routes/index.tsx.

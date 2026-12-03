@@ -1,8 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Activity } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -14,7 +11,7 @@ import { NovoAcionamento } from "@/components/trr/NovoAcionamento";
 import { Registros } from "@/components/trr/Registros";
 import { Painel } from "@/components/trr/Painel";
 
-export const Route = createFileRoute("/_authenticated/")({
+export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Acionamento TRR — CM1, CM2, CM3, UCE e AVC" },
@@ -34,14 +31,6 @@ function mesAtual() {
 }
 
 function Index() {
-  const qc = useQueryClient();
-  const navigate = useNavigate();
-  async function sair() {
-    await qc.cancelQueries();
-    qc.clear();
-    await supabase.auth.signOut();
-    navigate({ to: "/auth", replace: true });
-  }
   const [aba, setAba] = useState("novo");
   const [mes, setMes] = useState(mesAtual);
   const [clinica, setClinica] = useState("TODAS");
@@ -61,7 +50,6 @@ function Index() {
             <h1 className="text-lg font-semibold leading-tight">Acionamento TRR</h1>
             <p className="text-xs text-muted-foreground">Códigos Amarelo · Laranja · Lilás · Vermelho — CM1, CM2, CM3, UCE e AVC</p>
           </div>
-          <Button size="sm" variant="outline" className="ml-auto shrink-0" onClick={sair}>Sair</Button>
         </div>
       </header>
 
