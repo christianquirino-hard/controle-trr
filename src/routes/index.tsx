@@ -10,6 +10,7 @@ import { CLINICAS } from "@/lib/trr";
 import { NovoAcionamento } from "@/components/trr/NovoAcionamento";
 import { Registros } from "@/components/trr/Registros";
 import { Painel } from "@/components/trr/Painel";
+import { PainelBloqueio } from "@/components/trr/PainelBloqueio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -77,7 +78,7 @@ function Index() {
 
           <TabsContent value="novo"><NovoAcionamento onSalvo={() => setAba("registros")} /></TabsContent>
           <TabsContent value="registros">{isLoading ? <p className="text-sm text-muted-foreground">Carregando…</p> : <Registros rows={rows} />}</TabsContent>
-          <TabsContent value="painel"><Painel rows={rows} /></TabsContent>
+          <TabsContent value="painel"><PainelBloqueio><Painel rows={rows} /></PainelBloqueio></TabsContent>
         </Tabs>
       </main>
     </div>
