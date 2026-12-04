@@ -143,7 +143,7 @@ export function NovoAcionamento({ onSalvo }: { onSalvo: () => void }) {
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div><Label htmlFor="data">Data</Label><Input id="data" type="date" value={f.data} onChange={(e) => set("data", e.target.value)} /></div>
-              <div><Label htmlFor="leito">Leito / Prontuário</Label><Input id="leito" value={f.leito} onChange={(e) => set("leito", e.target.value)} placeholder="Ex.: 81.3" /></div>
+              <div><Label htmlFor="leito">Leito</Label><Input id="leito" value={f.leito} onChange={(e) => set("leito", e.target.value)} placeholder="Ex.: 81.3" /></div>
               <div><Label htmlFor="hora_chamado">Hora do chamado</Label><Input id="hora_chamado" type="time" value={f.hora_chamado} onChange={(e) => set("hora_chamado", e.target.value)} /></div>
               <div className="sm:col-span-3 grid gap-4 sm:grid-cols-2">
                 <div><Label htmlFor="enfermeiro">Enfermeiro(a)</Label><Input id="enfermeiro" value={f.enfermeiro} onChange={(e) => set("enfermeiro", e.target.value)} /></div>

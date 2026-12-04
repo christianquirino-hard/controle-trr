@@ -5,6 +5,7 @@ import { acionamentosQuery } from "@/lib/acionamentos";
 import { Filtros, mesAtual } from "@/components/trr/Filtros";
 import { Painel } from "@/components/trr/Painel";
 import { PainelBloqueio } from "@/components/trr/PainelBloqueio";
+import { Registros } from "@/components/trr/Registros";
 
 export const Route = createFileRoute("/painel")({
   head: () => ({
@@ -40,22 +41,29 @@ function PaginaPainel() {
   return (
     <div className="min-h-screen">
       <main className="mx-auto max-w-7xl px-6 py-8">
-        <h2 className="mb-1 text-lg font-semibold">Painel de indicadores</h2>
-        <p className="mb-6 text-sm text-muted-foreground">
-          Números dos acionamentos do TRR, com a auditoria do tempo de chegada.
-        </p>
+        <PainelBloqueio>
+          <h2 className="mb-1 text-lg font-semibold">Painel de indicadores</h2>
+          <p className="mb-6 text-sm text-muted-foreground">
+            Números dos acionamentos do TRR, com a auditoria do tempo de chegada.
+          </p>
 
-        <Filtros mes={mes} clinica={clinica} onMes={setMes} onClinica={setClinica} />
+          <Filtros mes={mes} clinica={clinica} onMes={setMes} onClinica={setClinica} />
 
-        {error && <p className="mb-4 text-sm text-destructive">{error.message}</p>}
+          {error && <p className="mb-4 text-sm text-destructive">{error.message}</p>}
 
-        {isLoading ? (
-          <p className="text-sm text-muted-foreground">Carregando…</p>
-        ) : (
-          <PainelBloqueio>
-            <Painel rows={rows} />
-          </PainelBloqueio>
-        )}
+          {isLoading ? (
+            <p className="text-sm text-muted-foreground">Carregando…</p>
+          ) : (
+            <>
+              <Painel rows={rows} />
+              <section className="mt-10" aria-labelledby="titulo-alterar-registros">
+                <h2 id="titulo-alterar-registros" className="mb-1 text-lg font-semibold">Alterar registros</h2>
+                <p className="mb-4 text-sm text-muted-foreground">Use o botão Alterar para corrigir um acionamento.</p>
+                <Registros rows={rows} podeEditar />
+              </section>
+            </>
+          )}
+        </PainelBloqueio>
       </main>
     </div>
   );

@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { acionamentosQuery } from "@/lib/acionamentos";
 import { Filtros, mesAtual } from "@/components/trr/Filtros";
 import { NovoAcionamento } from "@/components/trr/NovoAcionamento";
@@ -25,7 +24,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [aba, setAba] = useState("novo");
   const [mes, setMes] = useState(mesAtual);
   const [clinica, setClinica] = useState("TODAS");
   const { data = [], isLoading, error } = useQuery(acionamentosQuery);
@@ -38,23 +36,15 @@ function Index() {
   return (
     <div className="min-h-screen">
       <main className="mx-auto max-w-7xl px-6 py-8">
-        <Tabs value={aba} onValueChange={setAba}>
-          <TabsList className="mb-6">
-            <TabsTrigger value="novo">Novo acionamento</TabsTrigger>
-            <TabsTrigger value="registros">Registros</TabsTrigger>
-          </TabsList>
+        <NovoAcionamento onSalvo={() => document.getElementById("registros")?.scrollIntoView({ behavior: "smooth" })} />
 
-          {aba !== "novo" && <Filtros mes={mes} clinica={clinica} onMes={setMes} onClinica={setClinica} />}
-
+        <section id="registros" className="mt-10 scroll-mt-6" aria-labelledby="titulo-registros">
+          <h2 id="titulo-registros" className="mb-1 text-lg font-semibold">Registros</h2>
+          <p className="mb-6 text-sm text-muted-foreground">Consulte os acionamentos por mês e clínica.</p>
+          <Filtros mes={mes} clinica={clinica} onMes={setMes} onClinica={setClinica} />
           {error && <p className="mb-4 text-sm text-destructive">{error.message}</p>}
-
-          <TabsContent value="novo">
-            <NovoAcionamento onSalvo={() => setAba("registros")} />
-          </TabsContent>
-          <TabsContent value="registros">
-            {isLoading ? <p className="text-sm text-muted-foreground">Carregando…</p> : <Registros rows={rows} />}
-          </TabsContent>
-        </Tabs>
+          {isLoading ? <p className="text-sm text-muted-foreground">Carregando…</p> : <Registros rows={rows} />}
+        </section>
       </main>
     </div>
   );

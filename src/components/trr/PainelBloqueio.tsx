@@ -1,6 +1,6 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Lock } from "lucide-react";
+import { Lock, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,7 +17,25 @@ export function PainelBloqueio({ children }: { children: ReactNode }) {
     if (sessionStorage.getItem("painel-liberado") === "1") setLiberado(true);
   }, []);
 
-  if (liberado) return <>{children}</>;
+  if (liberado) {
+    return (
+      <>
+        <div className="mb-6 flex justify-end">
+          <Button variant="outline" size="sm" onClick={sair}>
+            <LogOut className="size-4" /> Sair do painel
+          </Button>
+        </div>
+        {children}
+      </>
+    );
+  }
+
+  function sair() {
+    sessionStorage.removeItem("painel-liberado");
+    setSenha("");
+    setErro("");
+    setLiberado(false);
+  }
 
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
