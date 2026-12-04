@@ -107,7 +107,7 @@ export function NovoAcionamento({ onSalvo }: { onSalvo: () => void }) {
       <div className="rounded-lg border bg-card p-6 shadow-sm">
         {passo === 0 && (
           <fieldset>
-            <legend className="mb-4 text-lg font-semibold">Qual código do TRR foi acionado?</legend>
+            <legend className="mb-4 text-lg font-semibold">Acionar código TRR</legend>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {CODIGOS.map((c) => (
                 <button
