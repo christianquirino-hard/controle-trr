@@ -138,9 +138,6 @@ function AppHeader() {
         </div>
         <div className="min-w-0 flex-1">
           <h1 className="text-lg font-semibold leading-tight">Acionamento TRR</h1>
-          <p className="text-xs text-muted-foreground">
-            Códigos Amarelo · Laranja · Lilás · Vermelho — CM1, CM2, CM3, UCE e AVC
-          </p>
         </div>
         <nav className="flex items-center gap-1">
           <Link
