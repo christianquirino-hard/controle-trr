@@ -28,6 +28,9 @@ describe("clínicas", () => {
     expect(CLINICAS).toContain("CMC");
     expect(CLINICAS).toContain("CM5");
   });
+  it("CM5 vem antes de CMC", () => {
+    expect(CLINICAS.indexOf("CM5")).toBeLessThan(CLINICAS.indexOf("CMC"));
+  });
   it("não inclui mais CLM4, CLMC e CLM5", () => {
     expect(CLINICAS).not.toContain("CLM4");
     expect(CLINICAS).not.toContain("CLMC");
