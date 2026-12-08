@@ -6,3 +6,4 @@
 - [x] Adicionar “Sair do painel” e limpar o desbloqueio da sessão.
 - [x] Permitir a atualização de acionamentos no banco, necessária para o botão Alterar.
 - [x] Testar as regras e o fluxo no navegador.
+- [x] Deixar as clínicas como CM1, CM2, CM3, CM4, CMC, CM5, UCE e AVC, tirando CLM4, CLMC e CLM5.

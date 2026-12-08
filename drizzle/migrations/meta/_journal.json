@@ -36,6 +36,20 @@
       "when": 1796726790409,
       "tag": "0004_add_clinicas_clm4_clmc_clm5",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796726984977,
+      "tag": "0005_add_clinicas_cm4_cmc_cm5",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796727009963,
+      "tag": "0006_clinicas_cm4_cmc_cm5_no_lugar_clm",
+      "breakpoints": true
     }
   ]
 }
