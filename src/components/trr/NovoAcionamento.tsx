@@ -133,7 +133,7 @@ export function NovoAcionamento({ onSalvo }: { onSalvo: () => void }) {
             <h2 className="text-lg font-semibold">Dados do chamado</h2>
             <div>
               <Label className="mb-2 block">Clínica</Label>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {CLINICAS.map((c) => (
                   <Opcao key={c} ativo={f.clinica === c} onClick={() => set("clinica", c)} className="justify-center">
                     {c}

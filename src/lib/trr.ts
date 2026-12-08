@@ -6,7 +6,7 @@ export const CODIGOS = [
 ] as const;
 export type Codigo = (typeof CODIGOS)[number]["id"];
 
-export const CLINICAS = ["CM1", "CM2", "CM3", "UCE", "AVC"] as const;
+export const CLINICAS = ["CM1", "CM2", "CM3", "CLM4", "CLMC", "CLM5", "UCE", "AVC"] as const;
 export type Clinica = (typeof CLINICAS)[number];
 
 export const CHEGADAS = [

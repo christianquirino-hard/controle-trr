@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditar, tempoResposta } from "@/lib/trr";
+import { CLINICAS, auditar, tempoResposta } from "@/lib/trr";
 
 describe("tempo de resposta TRR", () => {
   it("calcula minutos entre chamado e chegada", () => {
@@ -20,4 +20,12 @@ describe("auditoria", () => {
     expect(auditar({ ...base, chegada_tipo: "NAO_VEIO", hora_chegada: null })).toBe("NAO_VEIO"));
   it("telefone/rádio", () =>
     expect(auditar({ ...base, chegada_tipo: "TELEFONE_RADIO", hora_chegada: null })).toBe("TELEFONE_RADIO"));
+});
+
+describe("clínicas", () => {
+  it("inclui CLM4, CLMC e CLM5", () => {
+    expect(CLINICAS).toContain("CLM4");
+    expect(CLINICAS).toContain("CLMC");
+    expect(CLINICAS).toContain("CLM5");
+  });
 });
