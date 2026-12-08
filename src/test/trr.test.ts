@@ -23,13 +23,16 @@ describe("auditoria", () => {
 });
 
 describe("clínicas", () => {
-  it("inclui CM4, CMC e CM5", () => {
-    expect(CLINICAS).toContain("CM4");
-    expect(CLINICAS).toContain("CMC");
+  it("inclui CM4/CMC e CM5", () => {
+    expect(CLINICAS).toContain("CM4/CMC");
     expect(CLINICAS).toContain("CM5");
   });
-  it("CM5 vem antes de CMC", () => {
-    expect(CLINICAS.indexOf("CM5")).toBeLessThan(CLINICAS.indexOf("CMC"));
+  it("não tem mais CM4 nem CMC sozinhos", () => {
+    expect(CLINICAS).not.toContain("CM4");
+    expect(CLINICAS).not.toContain("CMC");
+  });
+  it("CM5 vem depois de CM4/CMC", () => {
+    expect(CLINICAS.indexOf("CM5")).toBeGreaterThan(CLINICAS.indexOf("CM4/CMC"));
   });
   it("não inclui mais CLM4, CLMC e CLM5", () => {
     expect(CLINICAS).not.toContain("CLM4");

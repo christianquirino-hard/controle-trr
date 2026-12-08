@@ -50,6 +50,13 @@
       "when": 1796727009963,
       "tag": "0006_clinicas_cm4_cmc_cm5_no_lugar_clm",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796732444494,
+      "tag": "0007_clinica_cm4_muda_para_cm4_cmc",
+      "breakpoints": true
     }
   ]
 }
