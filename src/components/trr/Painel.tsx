@@ -1,7 +1,19 @@
 import type { Acionamento } from "@/lib/acionamentos";
-import { AUDITORIA_LABEL, CLINICAS, CODIGOS, DESFECHOS, META_MINUTOS, auditar, tempoResposta, type Auditoria } from "@/lib/trr";
+import {
+  AUDITORIA_LABEL,
+  CLINICAS,
+  CODIGOS,
+  DESFECHOS,
+  METAS_POR_CODIGO,
+  META_MINUTOS,
+  auditar,
+  mediaTempoAtendimento,
+  percentualDentroMeta,
+  type Auditoria,
+  type CodigoComMeta,
+} from "@/lib/trr";
 import { cn } from "@/lib/utils";
-import { codigoClass } from "./CodigoBadge";
+import { CodigoBadge, codigoClass } from "./CodigoBadge";
 import { auditoriaClass } from "./Registros";
 
 function Barra({ label, valor, total, className }: { label: string; valor: number; total: number; className: string }) {
@@ -25,18 +37,16 @@ function Bloco({ titulo, children }: { titulo: string; children: React.ReactNode
 
 export function Painel({ rows }: { rows: Acionamento[] }) {
   const total = rows.length;
-  const tempos = rows.map((r) => (r.chegada_tipo === "PRESENCIAL" ? tempoResposta(r.hora_chamado, r.hora_chegada) : null)).filter((t): t is number => t !== null);
-  const media = tempos.length ? Math.round(tempos.reduce((a, b) => a + b, 0) / tempos.length) : null;
   const aud = (a: Auditoria) => rows.filter((r) => auditar(r) === a).length;
   const adequados = aud("ADEQUADO");
   const auditaveis = adequados + aud("FORA_DA_META");
+  const mediaVermelho = mediaTempoAtendimento(rows, "VERMELHO");
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         {[
           ["Acionamentos", String(total)],
-          ["Tempo médio de chegada", media === null ? "—" : `${media} min`],
           [`Dentro da meta (≤ ${META_MINUTOS} min)`, auditaveis ? `${Math.round((adequados / auditaveis) * 100)}%` : "—"],
           ["Óbitos", String(rows.filter((r) => r.desfecho === "OBITO").length)],
         ].map(([l, v]) => (
@@ -46,9 +56,45 @@ export function Painel({ rows }: { rows: Acionamento[] }) {
           </div>
         ))}
       </div>
+
+      <section aria-label="Indicadores de tempo por código" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {(Object.keys(METAS_POR_CODIGO) as CodigoComMeta[]).map((codigo) => {
+          const percentual = percentualDentroMeta(rows, codigo);
+          return (
+            <article key={codigo} className="rounded-lg border bg-card p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs font-medium text-muted-foreground">Dentro da meta</p>
+                <CodigoBadge codigo={codigo} />
+              </div>
+              <p className="mt-3 text-3xl font-semibold tracking-tight">{percentual === null ? "—" : `${percentual}%`}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Tempo de atendimento &lt; {METAS_POR_CODIGO[codigo]} min</p>
+            </article>
+          );
+        })}
+        <article className="rounded-lg border bg-card p-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-medium text-muted-foreground">Dentro da meta</p>
+            <CodigoBadge codigo="VERMELHO" />
+          </div>
+          <p className="mt-3 text-3xl font-semibold tracking-tight">{mediaVermelho === null ? "—" : `${mediaVermelho} min`}</p>
+          <p className="mt-1 text-xs text-muted-foreground">Média do tempo · atendimento imediato</p>
+        </article>
+      </section>
+
       <div className="grid gap-6 lg:grid-cols-2">
         <Bloco titulo="Por código">
           {CODIGOS.map((c) => <Barra key={c.id} label={c.label} valor={rows.filter((r) => r.codigo === c.id).length} total={total} className={codigoClass[c.id] ?? ""} />)}
+        </Bloco>
+        <Bloco titulo="Tempo médio de atendimento por código">
+          {CODIGOS.map((c) => {
+            const media = mediaTempoAtendimento(rows, c.id);
+            return (
+              <div key={c.id} className="flex min-h-7 items-center justify-between gap-4">
+                <CodigoBadge codigo={c.id} />
+                <span className="font-mono text-sm">{media === null ? "—" : `${media} min`}</span>
+              </div>
+            );
+          })}
         </Bloco>
         <Bloco titulo="Auditoria">
           {(Object.keys(AUDITORIA_LABEL) as Auditoria[]).map((a) => (

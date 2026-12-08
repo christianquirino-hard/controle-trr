@@ -28,6 +28,14 @@ export type Desfecho = (typeof DESFECHOS)[number]["id"];
 /** Tempo-resposta máximo (minutos) para a auditoria considerar "Adequado". */
 export const META_MINUTOS = 7;
 
+/** Limites exclusivos dos indicadores do painel; o Vermelho usa somente a média. */
+export const METAS_POR_CODIGO = {
+  AMARELO: 30,
+  LARANJA: 7,
+  LILAS: 10,
+} as const;
+export type CodigoComMeta = keyof typeof METAS_POR_CODIGO;
+
 export type Auditoria = "ADEQUADO" | "FORA_DA_META" | "INVALIDO" | "NAO_VEIO" | "TELEFONE_RADIO";
 
 export const AUDITORIA_LABEL: Record<Auditoria, string> = {
@@ -51,6 +59,35 @@ export function tempoResposta(chamado: string, chegada: string | null | undefine
   const b = toMin(chegada);
   if (a === null || b === null) return null;
   return (b - a + 1440) % 1440;
+}
+
+type RegistroTempo = {
+  codigo: string;
+  hora_chamado: string;
+  hora_chegada: string | null;
+  chegada_tipo: string;
+};
+
+function temposDoCodigo(rows: readonly RegistroTempo[], codigo: string): number[] {
+  return rows
+    .filter((r) => r.codigo === codigo && r.chegada_tipo === "PRESENCIAL")
+    .map((r) => tempoResposta(r.hora_chamado, r.hora_chegada))
+    .filter((t): t is number => t !== null);
+}
+
+/** Média arredondada, em minutos, considerando apenas chegadas presenciais com tempo válido. */
+export function mediaTempoAtendimento(rows: readonly RegistroTempo[], codigo: string): number | null {
+  const tempos = temposDoCodigo(rows, codigo);
+  if (!tempos.length) return null;
+  return Math.round(tempos.reduce((total, tempo) => total + tempo, 0) / tempos.length);
+}
+
+/** Percentual abaixo do limite exclusivo do código; null quando não há tempos válidos. */
+export function percentualDentroMeta(rows: readonly RegistroTempo[], codigo: CodigoComMeta): number | null {
+  const tempos = temposDoCodigo(rows, codigo);
+  if (!tempos.length) return null;
+  const dentro = tempos.filter((tempo) => tempo < METAS_POR_CODIGO[codigo]).length;
+  return Math.round((dentro / tempos.length) * 100);
 }
 
 export function auditar(r: {
