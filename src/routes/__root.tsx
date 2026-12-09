@@ -86,12 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Acionamento TRR" },
       { name: "description", content: "Registro e auditoria de acionamentos do Time de Resposta Rápida." },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Acionamento TRR" },
       { property: "og:description", content: "Registro e auditoria de acionamentos do Time de Resposta Rápida." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
