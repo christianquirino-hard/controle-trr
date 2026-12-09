@@ -12,3 +12,5 @@
 - [x] Adicionar as médias de atendimento por código ao lado de “Por código”.
 - [x] Criar os indicadores de meta para Amarelo, Laranja, Lilás e Vermelho.
 - [x] Testar os cálculos e conferir o painel no navegador.
+- [x] Exportar as telas, CSS e JavaScript em um único index.html independente, com registros neste navegador.
+- [x] Conferir registro, alteração, painel e apresentação da exportação sem internet, em computador e celular.
