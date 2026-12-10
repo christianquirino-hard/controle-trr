@@ -14,3 +14,6 @@
 - [x] Testar os cálculos e conferir o painel no navegador.
 - [x] Exportar as telas, CSS e JavaScript em um único index.html independente, com registros neste navegador.
 - [x] Conferir registro, alteração, painel e apresentação da exportação sem internet, em computador e celular.
+- [x] Corrigir a auditoria: Amarelo até 30, Lilás até 10 e Vermelho até 2 minutos.
+- [x] Ajustar os limites dos indicadores e atualizar o index.html exportado.
+- [x] Testar os limites exatos e conferir os registros no navegador.

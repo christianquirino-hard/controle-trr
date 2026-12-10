@@ -41,8 +41,8 @@ describe("Painel — indicadores de tempo por código", () => {
     render(
       <Painel
         rows={[
-          comTempo("AMARELO", "10:10"),
-          comTempo("AMARELO", "10:40"),
+          comTempo("AMARELO", "10:30"),
+          comTempo("AMARELO", "10:31"),
           comTempo("LARANJA", "10:04"),
           comTempo("LILAS", "10:08"),
         ]}

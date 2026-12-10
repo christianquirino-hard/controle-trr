@@ -11,10 +11,24 @@ describe("tempo de resposta TRR", () => {
 });
 
 describe("auditoria", () => {
-  const base = { chegada_tipo: "PRESENCIAL", hora_chamado: "06:35" };
-  it("7 minutos é adequado", () => expect(auditar({ ...base, hora_chegada: "06:42" })).toBe("ADEQUADO"));
-  it("8 minutos é fora da meta", () =>
-    expect(auditar({ ...base, hora_chamado: "00:20", hora_chegada: "00:28" })).toBe("FORA_DA_META"));
+  const base = { codigo: "LARANJA", chegada_tipo: "PRESENCIAL", hora_chamado: "10:00" };
+
+  it("considera Amarelo com 30 minutos adequado", () =>
+    expect(auditar({ ...base, codigo: "AMARELO", hora_chegada: "10:30" })).toBe("ADEQUADO"));
+  it("considera Amarelo com 31 minutos fora da meta", () =>
+    expect(auditar({ ...base, codigo: "AMARELO", hora_chegada: "10:31" })).toBe("FORA_DA_META"));
+  it("considera Lilás com 10 minutos adequado", () =>
+    expect(auditar({ ...base, codigo: "LILAS", hora_chegada: "10:10" })).toBe("ADEQUADO"));
+  it("considera Lilás com 11 minutos fora da meta", () =>
+    expect(auditar({ ...base, codigo: "LILAS", hora_chegada: "10:11" })).toBe("FORA_DA_META"));
+  it("considera Vermelho com 2 minutos adequado", () =>
+    expect(auditar({ ...base, codigo: "VERMELHO", hora_chegada: "10:02" })).toBe("ADEQUADO"));
+  it("considera Vermelho com 3 minutos fora da meta", () =>
+    expect(auditar({ ...base, codigo: "VERMELHO", hora_chegada: "10:03" })).toBe("FORA_DA_META"));
+  it("mantém Laranja com 7 minutos adequado", () =>
+    expect(auditar({ ...base, hora_chegada: "10:07" })).toBe("ADEQUADO"));
+  it("mantém Laranja com 8 minutos fora da meta", () =>
+    expect(auditar({ ...base, hora_chegada: "10:08" })).toBe("FORA_DA_META"));
   it("sem hora de chegada é inválido", () => expect(auditar({ ...base, hora_chegada: null })).toBe("INVALIDO"));
   it("médico não veio", () =>
     expect(auditar({ ...base, chegada_tipo: "NAO_VEIO", hora_chegada: null })).toBe("NAO_VEIO"));
@@ -41,8 +55,8 @@ describe("indicadores de atendimento por código", () => {
     expect(mediaTempoAtendimento(rows, "LILAS")).toBeNull();
   });
 
-  it("considera Amarelo dentro da meta somente abaixo de 30 minutos", () => {
-    const rows = [comTempo("AMARELO", "10:29"), comTempo("AMARELO", "10:30")];
+  it("considera Amarelo com 30 minutos dentro da meta e 31 fora", () => {
+    const rows = [comTempo("AMARELO", "10:30"), comTempo("AMARELO", "10:31")];
     expect(percentualDentroMeta(rows, "AMARELO")).toBe(50);
   });
 
@@ -51,8 +65,8 @@ describe("indicadores de atendimento por código", () => {
     expect(percentualDentroMeta(rows, "LARANJA")).toBe(50);
   });
 
-  it("considera Lilás dentro da meta somente abaixo de 10 minutos", () => {
-    const rows = [comTempo("LILAS", "10:09"), comTempo("LILAS", "10:10")];
+  it("considera Lilás com 10 minutos dentro da meta e 11 fora", () => {
+    const rows = [comTempo("LILAS", "10:10"), comTempo("LILAS", "10:11")];
     expect(percentualDentroMeta(rows, "LILAS")).toBe(50);
   });
 

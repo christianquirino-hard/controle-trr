@@ -5,7 +5,6 @@ import {
   CODIGOS,
   DESFECHOS,
   METAS_POR_CODIGO,
-  META_MINUTOS,
   auditar,
   mediaTempoAtendimento,
   percentualDentroMeta,
@@ -47,7 +46,7 @@ export function Painel({ rows }: { rows: Acionamento[] }) {
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           ["Acionamentos", String(total)],
-          [`Dentro da meta (≤ ${META_MINUTOS} min)`, auditaveis ? `${Math.round((adequados / auditaveis) * 100)}%` : "—"],
+          ["Dentro da meta", auditaveis ? `${Math.round((adequados / auditaveis) * 100)}%` : "—"],
           ["Óbitos", String(rows.filter((r) => r.desfecho === "OBITO").length)],
         ].map(([l, v]) => (
           <div key={l} className="rounded-lg border bg-card p-5">
@@ -67,7 +66,9 @@ export function Painel({ rows }: { rows: Acionamento[] }) {
                 <CodigoBadge codigo={codigo} />
               </div>
               <p className="mt-3 text-3xl font-semibold tracking-tight">{percentual === null ? "—" : `${percentual}%`}</p>
-              <p className="mt-1 text-xs text-muted-foreground">Tempo de atendimento &lt; {METAS_POR_CODIGO[codigo]} min</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Tempo de atendimento {codigo === "LARANJA" ? "<" : "≤"} {METAS_POR_CODIGO[codigo]} min
+              </p>
             </article>
           );
         })}

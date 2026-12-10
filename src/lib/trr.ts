@@ -25,10 +25,15 @@ export const DESFECHOS = [
 ] as const;
 export type Desfecho = (typeof DESFECHOS)[number]["id"];
 
-/** Tempo-resposta máximo (minutos) para a auditoria considerar "Adequado". */
-export const META_MINUTOS = 7;
+/** Tempo-resposta máximo, em minutos, para cada código ser auditado como "Adequado". */
+export const METAS_AUDITORIA: Record<string, number> = {
+  AMARELO: 30,
+  LARANJA: 7,
+  LILAS: 10,
+  VERMELHO: 2,
+};
 
-/** Limites exclusivos dos indicadores do painel; o Vermelho usa somente a média. */
+/** Limites dos indicadores do painel; o Vermelho usa somente a média. */
 export const METAS_POR_CODIGO = {
   AMARELO: 30,
   LARANJA: 7,
@@ -82,15 +87,17 @@ export function mediaTempoAtendimento(rows: readonly RegistroTempo[], codigo: st
   return Math.round(tempos.reduce((total, tempo) => total + tempo, 0) / tempos.length);
 }
 
-/** Percentual abaixo do limite exclusivo do código; null quando não há tempos válidos. */
+/** Percentual dentro do limite do código; o Laranja mantém o limite exclusivo de 7 minutos. */
 export function percentualDentroMeta(rows: readonly RegistroTempo[], codigo: CodigoComMeta): number | null {
   const tempos = temposDoCodigo(rows, codigo);
   if (!tempos.length) return null;
-  const dentro = tempos.filter((tempo) => tempo < METAS_POR_CODIGO[codigo]).length;
+  const limite = METAS_POR_CODIGO[codigo];
+  const dentro = tempos.filter((tempo) => (codigo === "LARANJA" ? tempo < limite : tempo <= limite)).length;
   return Math.round((dentro / tempos.length) * 100);
 }
 
 export function auditar(r: {
+  codigo: string;
   hora_chamado: string;
   hora_chegada: string | null;
   chegada_tipo: string;
@@ -99,7 +106,8 @@ export function auditar(r: {
   if (r.chegada_tipo === "TELEFONE_RADIO") return "TELEFONE_RADIO";
   const t = tempoResposta(r.hora_chamado, r.hora_chegada);
   if (t === null) return "INVALIDO";
-  return t <= META_MINUTOS ? "ADEQUADO" : "FORA_DA_META";
+  const limite = METAS_AUDITORIA[r.codigo] ?? METAS_AUDITORIA["LARANJA"] ?? 7;
+  return t <= limite ? "ADEQUADO" : "FORA_DA_META";
 }
 
 export function labelOf<T extends { id: string; label: string }>(list: readonly T[], id: string) {
